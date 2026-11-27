@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d9731f"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Burpy"><title>Burpy · Cuentas de Leia y Manotas</title>
+<style>
+:root{--bg:#fbf6ef;--card:#fff;--tx:#2b2118;--mu:#7a6a5c;--ac:#d9731f;--ac2:#fde8d2;--ok:#2e8b57;--bad:#c0392b;--bd:#eadccb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1713;--card:#272019;--tx:#f3e9de;--mu:#b3a393;--ac:#f0913f;--ac2:#3b2a1a;--ok:#5fcf8f;--bad:#ff7b6b;--bd:#3a3026}}
+:root[data-theme="dark"]{--bg:#1b1713;--card:#272019;--tx:#f3e9de;--mu:#b3a393;--ac:#f0913f;--ac2:#3b2a1a;--ok:#5fcf8f;--bad:#ff7b6b;--bd:#3a3026}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:560px;margin:0 auto;padding:14px}
+h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:0 0 8px}
+.hi{background:var(--ac2);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.hi small{color:var(--mu)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.wk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.wk b{text-align:center;flex:1}
+button{font:inherit;border:0;border-radius:10px;padding:9px 14px;background:var(--ac);color:#fff;font-weight:600}
+button.g{background:var(--ac2);color:var(--tx)}
+button.x{background:none;color:var(--bad);padding:2px 8px}
+.deb{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.deb .card{margin:0;text-align:center}
+.big{font-size:24px;font-weight:800}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.mu{color:var(--mu);font-size:13px}
+.r{display:grid;grid-template-columns:1fr 64px 72px 72px;gap:6px;align-items:end;padding:8px 0;border-top:1px solid var(--bd)}
+.r:first-of-type{border-top:0}
+.r.d{grid-template-columns:1fr 100px}
+.r b{font-weight:600;align-self:center}
+.hd{display:grid;grid-template-columns:1fr 64px 72px 72px;gap:6px;font-size:12px;color:var(--mu);text-align:center}
+input,select{width:100%;font:inherit;padding:8px 6px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);min-width:0}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.pl{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-top:1px solid var(--bd);font-size:14px}
+.m{padding:8px 10px;border-radius:12px;max-width:90%;white-space:pre-line;font-size:15px}.me{background:var(--ac);color:#fff;align-self:flex-end}.bu{background:var(--ac2);align-self:flex-start}</style></head><body><main>
+<div class="hi"><h1>🐶 Burpy</h1><span id="msg">¡Guau! Soy Burpy.</span><br><small>Cuentas de Leia y Manotas</small></div>
+<div class="wk"><button class="g" id="pv">‹</button><b id="wl"></b><button class="g" id="nx">›</button></div>
+<div class="deb" id="deb"></div>
+<div class="mu" id="det" style="margin:8px 2px 12px"></div>
+
+<div class="card"><h2>🐶 Habla con Burpy</h2>
+<div id="ch" style="max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:6px"></div>
+<div style="display:flex;gap:6px;margin-top:8px"><input id="qt" placeholder="Ej: compré 1.2kg de pollo wong y bofe por 15"><button id="qb">Enviar</button></div>
+<div style="margin-top:6px"><button class="g" id="kk" style="font-size:13px;padding:6px 10px"></button></div></div>
+<div class="card"><h2>Compras de la semana</h2>
+<div class="hd"><span></span><span>S/ por kg</span><span>kg</span><span>S/ total</span></div>
+<div id="items"></div></div>
+
+<div class="card"><h2>Otros gastos (los paga Ale)</h2><div id="oth"></div></div>
+
+<div class="card"><h2>Total de la tarjeta</h2>
+<div class="mu">Si quieres, pon el total que viste en tu tarjeta esta semana y Burpy te dice si falta registrar algo.</div>
+<input id="card" inputmode="decimal" placeholder="S/ total en tarjeta" style="margin-top:6px"><div class="mu" id="cd" style="margin-top:4px"></div></div>
+
+<div class="card"><h2>Pagos recibidos</h2>
+<div class="pay"><select id="pw"><option>Ale</option><option>Fiorella</option></select><input id="pa" inputmode="decimal" placeholder="Monto S/"></div>
+<div class="pay"><input id="pd" type="date"><button id="pb">Agregar pago</button></div>
+<div id="pl"></div></div>
+<div style="display:flex;gap:8px;justify-content:center;margin:8px"><button class="g" id="bk">Copiar respaldo</button><button class="g" id="rs">Restaurar</button></div><div class="mu" id="st" style="text-align:center"></div>
+</main>
+<script>
+const IT=[
+['pm','Pollo mercado','pollo',21.8],['pw','Pollo Wong','pollo',24.9],['mo','Molleja Wong','cm',13.9],['co','Corazón Wong','cm',12.9],
+['re','Carne de res magra','res',27],['bo','Bofe','bofe',11],['hi','Hígado','hig',10],['ba','Bazo','baz',12],
+['al','Alas y piernas','alas',17.5],['ca','Camote','cam',5.737],['ve','Verduras','ver',16.68],['pa','Patitas','pat',0]];
+const OT=[['yo','Yogurt'],['pr','Premios'],['ar','Arroz'],['vo','Verduras (otras)']];
+// reparto [Leia, Manotas] según g/día de tu Excel
+const R={pollo:[.16,.12],cm:[.115,.13],res:[.095,.06],bofe:[.065,.07],hig:[.01,.025],baz:[.01,.025],alas:[.1,.1],cam:[1,0],ver:[1,0],pat:[1,1]};
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const mon=d=>{d=new Date(d);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+const N=v=>{v=parseFloat(String(v).replace(',','.'));return isNaN(v)?0:v};
+const M=v=>'S/ '+v.toFixed(2);
+const $=id=>document.getElementById(id);
+let S={prices:{},weeks:{},pays:[]},wk=fmt(mon(new Date())),db=null,tm=null;
+try{const l=localStorage.getItem('burpy');if(l)S=Object.assign(S,JSON.parse(l))}catch(e){}
+const price=id=>S.prices[id]!=null?S.prices[id]:(IT.find(i=>i[0]==id)||[0,0,0,0])[3];
+function save(){try{localStorage.setItem('burpy',JSON.stringify(S))}catch(e){}
+ clearTimeout(tm);tm=setTimeout(async()=>{if(db)try{await db.doc('app/state').set({json:JSON.stringify(S)})}catch(e){}},700)}
+function charges(w){let f=0,a=0,lei=0,man=0,ot=0,tot=0;
+ IT.forEach(i=>{const c=(w[i[0]]||{}).c||0,r=R[i[2]],s=r[0]+r[1];lei+=c*r[0]/s;man+=c*r[1]/s;tot+=c});
+ OT.forEach(o=>{const c=(w[o[0]]||{}).c||0;ot+=c;tot+=c});
+ (S.custom||[]).forEach(k=>{const c=(w[k.id]||{}).c||0;tot+=c;if(k.sh=='fio')man+=c;else if(k.sh=='both'){lei+=c/2;man+=c/2}else ot+=c});
+ return{f:man,a:lei+ot,lei,man,ot,tot}}
+function summary(){
+ const W=S.weeks[wk]||{},c=charges(W);let A=0,F=0,pa=0,pf=0;
+ Object.values(S.weeks).forEach(w=>{const x=charges(w);A+=x.a;F+=x.f});
+ S.pays.forEach(p=>{if(p.w=='Ale')pa+=p.a;else pf+=p.a});
+ const bal=(n,ch,ab,pd)=>{const b=ab-pd,t=Math.abs(b)<.005?['Al día ✓','ok','']:b>0?[M(b),'bad','te debe']:[M(-b),'ok','pagó de más'];
+  return `<div class="card"><div class="mu">${n}</div><div class="big ${t[1]}">${t[0]}</div><div class="mu">${t[2]}</div><div class="mu">Esta semana: ${M(ch)}</div></div>`};
+ $('deb').innerHTML=bal('Ale',c.a,A,pa)+bal('Fiorella',c.f,F,pf);
+ $('det').textContent=`Semana: Leia ${M(c.lei)} · Manotas ${M(c.man)} · Otros ${M(c.ot)} · Total ${M(c.tot)}`;
+ const ca=(S.weeks[wk]||{})._card;
+ $('cd').textContent=ca?`Registrado ${M(c.tot)} · ${Math.abs(ca-c.tot)<.05?'¡Cuadra perfecto!':(ca>c.tot?'Te falta registrar '+M(ca-c.tot):'Registraste '+M(c.tot-ca)+' de más')}`:'';
+ const tb=(A-pa)+(F-pf);
+ $('msg').textContent=Math.abs(A-pa)<.005&&Math.abs(F-pf)<.005?'¡Guau! Estamos al día 🎉':'¡Guau! Esto es lo que falta que te devuelvan: '+M(Math.max(0,A-pa)+Math.max(0,F-pf))}
+function pays(){const l=[...S.pays].map((p,i)=>[p,i]).sort((x,y)=>y[0].d.localeCompare(x[0].d)).slice(0,12);
+ $('pl').innerHTML=l.map(([p,i])=>`<div class="pl"><span>${p.d} · ${p.w}</span><span>${M(p.a)} <button class="x" data-del="${i}">✕</button></span></div>`).join('')||'<div class="mu">Aún no hay pagos.</div>'}
+function build(){
+ const d=new Date(wk+'T12:00'),e=new Date(d);e.setDate(e.getDate()+6);
+ const f=x=>x.toLocaleDateString('es-PE',{day:'numeric',month:'short'});
+ $('wl').textContent='Semana '+f(d)+' – '+f(e);
+ const W=S.weeks[wk]||{};
+ const v=x=>x?+(+x).toFixed(3):'';
+ $('items').innerHTML=IT.map(i=>{const w=W[i[0]]||{};
+  return i[2]=='pat'?`<div class="r d" data-id="${i[0]}"><b>${i[1]}</b><input class="c" inputmode="decimal" placeholder="S/" value="${v(w.c)}"></div>`
+  :`<div class="r" data-id="${i[0]}"><b>${i[1]}</b><input class="p" inputmode="decimal" value="${price(i[0])}"><input class="k" inputmode="decimal" placeholder="kg" value="${v(w.k)}"><input class="c" inputmode="decimal" placeholder="S/" value="${v(w.c)}"></div>`}).join('');
+ $('oth').innerHTML=OT.map(o=>`<div class="r d" data-id="${o[0]}"><b>${o[1]}</b><input class="c" inputmode="decimal" placeholder="S/" value="${v((W[o[0]]||{}).c)}"></div>`).join('');
+ (S.custom||[]).filter(k=>!k.off).forEach(k=>{const w=W[k.id]||{},wt=k.w&&S.prices[k.id]>0,box=wt?$('items'):$('oth');
+  box.insertAdjacentHTML('beforeend',wt?`<div class="r" data-id="${k.id}"><b></b><input class="p" inputmode="decimal" value="${price(k.id)}"><input class="k" inputmode="decimal" placeholder="kg" value="${v(w.k)}"><input class="c" inputmode="decimal" placeholder="S/" value="${v(w.c)}"></div>`:`<div class="r d" data-id="${k.id}"><b></b><input class="c" inputmode="decimal" placeholder="S/" value="${v(w.c)}"></div>`);
+  box.lastElementChild.querySelector('b').textContent=k.name+(k.sh=='fio'?' · Fiorella':k.sh=='both'?' · ambos':'')});
+ $('card').value=W._card||'';summary()}
+document.addEventListener('input',ev=>{const t=ev.target,r=t.closest('.r');
+ if(t.id=='card'){(S.weeks[wk]=S.weeks[wk]||{})._card=N(t.value);summary();save();return}
+ if(!r)return;const id=r.dataset.id,W=S.weeks[wk]=S.weeks[wk]||{},w=W[id]=W[id]||{},P=r.querySelector('.p'),K=r.querySelector('.k'),C=r.querySelector('.c');
+ if(t.classList.contains('p')){S.prices[id]=N(t.value);save();return}
+ const p=P?N(P.value):0;
+ if(t.classList.contains('k')){w.k=N(t.value);w.c=+(w.k*p).toFixed(2);C.value=w.c||''}
+ else{w.c=N(t.value);if(K){w.k=p>0?+(w.c/p).toFixed(3):0;K.value=w.k||''}}
+ summary();save()});
+document.addEventListener('click',ev=>{const t=ev.target;
+ if(t.dataset.del!=null){S.pays.splice(+t.dataset.del,1);pays();summary();save()}
+ if(t.id=='pv'||t.id=='nx'){const d=new Date(wk+'T12:00');d.setDate(d.getDate()+(t.id=='pv'?-7:7));wk=fmt(d);build()}
+ if(t.id=='pb'){const a=N($('pa').value);if(!a)return;S.pays.push({w:$('pw').value,a,d:$('pd').value||fmt(new Date())});$('pa').value='';pays();summary();save()}});
+$('pd').value=fmt(new Date());
+build();pays();
+(async()=>{try{const c=window.claude&&await claude.use('db');if(!c)return;db=c;
+ const s=await c.doc('app/state').get();
+ if(s.exists){const j=JSON.parse(s.data().json);S=Object.assign({prices:{},weeks:{},pays:[]},j);try{localStorage.setItem('burpy',JSON.stringify(S))}catch(e){}build();pays()}
+ else if(Object.keys(S.weeks).length||S.pays.length)save()}catch(e){}})();
+
+const AL={pm:'pollo mercado|pollo del mercado|mercado',pw:'pollo wong|pollo de wong|wong',mo:'molleja|mollejas',co:'corazon|corazones',re:'carne de res|res|carne|magra',bo:'bofe|pulmon',hi:'higado',ba:'bazo',al:'alas|piernas|alitas|pierna',ca:'camote|batata',ve:'verduras|verdura|vegetales|zanahoria|pepino',pa:'patitas|patita',yo:'yogurt|yogur',pr:'premios|premio|snack|snacks|galleta|galletas',ar:'arroz',vo:'otras verduras'};
+const nz=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const lev=(a,b)=>{const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1)):j}return d[a.length][b.length]};
+const nm=id=>(IT.find(i=>i[0]==id)||OT.find(o=>o[0]==id)||(S.custom||[]).map(c=>[c.id,c.name]).find(o=>o[0]==id)||[0,id])[1];
+function find(t){let b=null,bl=0;
+ for(const id in AL)AL[id].split('|').forEach(a=>{let sc=0;
+  if(new RegExp('\\b'+a+'\\b').test(t))sc=a.length;
+  else if(a.length>=5&&!a.includes(' '))t.split(/[^a-z]+/).forEach(w=>{if(w.length>=4&&lev(w,a)<=1)sc=(a.length-1)/2});
+  if(sc>bl){b=id;bl=sc}});
+ (S.custom||[]).forEach(c=>{const n=nz(c.name);if(t.includes(n)&&n.length>bl){b=c.id;bl=n.length}});
+ return b}
+function bals(){let A=0,F=0,pa=0,pf=0;Object.values(S.weeks).forEach(w=>{const x=charges(w);A+=x.a;F+=x.f});S.pays.forEach(p=>p.w=='Ale'?pa+=p.a:pf+=p.a);return[A-pa,F-pf]}
+function state(){const[a,f]=bals(),c=charges(S.weeks[wk]||{});const d=(n,b)=>Math.abs(b)<.005?n+' está al día':b>0?n+' te debe '+M(b):n+' pagó de más '+M(-b);
+ return d('Ale',a)+'. '+d('Fiorella',f)+'. Esta semana van '+M(c.tot)+' en compras.'}
+function act(a){const W=S.weeks[wk]=S.weeks[wk]||{};
+ if(a.t=='pay'){const w=/fio/i.test(a.who)?'Fiorella':'Ale';S.pays.push({w,a:+a.amt,d:fmt(new Date())});return 'Pago de '+w+' '+M(+a.amt)}
+ if(a.t=='price'){S.prices[a.id]=+a.p;return 'Precio de '+nm(a.id)+' a '+M(+a.p)+'/kg'}
+ if(a.t=='del'){const k=(S.custom||[]).find(c=>c.id==a.id);if(!k)return 'No encontré esa categoría';k.off=true;return 'Categoría "'+k.name+'" quitada (sus gastos pasados se conservan)'}
+ if(a.t=='new'){const id='c'+Date.now()+Math.floor(Math.random()*99),sh=['fio','both'].includes(a.sh)?a.sh:'ale';(S.custom=S.custom||[]).push({id,name:a.name,sh,w:+a.p>0});
+  if(+a.p>0)S.prices[id]=+a.p;let x='Nueva categoría "'+a.name+'"'+(+a.p>0?' a '+M(+a.p)+'/kg':'')+' · la paga '+(sh=='fio'?'Fiorella':sh=='both'?'cada una según su perro':'Ale');
+  if(a.kg!=null||a.cost!=null)x+=' · '+act({t:'buy',id,kg:a.kg,cost:a.cost});return x}
+ const it=IT.find(i=>i[0]==a.id),w=W[a.id]={};
+ if(!it){const q=S.prices[a.id];if(q>0&&a.kg!=null){w.k=+a.kg;w.c=+(w.k*q).toFixed(2)}else{w.c=+(a.cost||0);if(q>0)w.k=+(w.c/q).toFixed(3)}return nm(a.id)+' '+M(w.c)}
+ const p=price(a.id);
+ if(it[2]=='pat'||a.kg==null){w.c=+a.cost;if(it[2]!='pat'&&p>0)w.k=+(w.c/p).toFixed(3)}
+ else{w.k=+a.kg;w.c=+(w.k*p).toFixed(2)}
+ return it[1]+' '+M(w.c)}
+function local(msg){const t0=nz(msg),acts=[],bad=[];
+ if(/cuanto|debe|deuda|resumen|saldo|como vamos/.test(t0)&&!/\d/.test(t0))return{acts,reply:state()};
+ if(/deshac|anula/.test(t0))return{undo:1};
+ if(/\b(agrega|agregar|anade|anadir|crea|crear|nueva|nuevo)\b/.test(t0)&&/categoria|producto|gasto|item/.test(t0)){
+  const m=t0.match(/(?:categoria|producto|gasto|item)\s+(?:de\s+|llamad[ao]\s+)?([a-z ]+?)(?:\s+(?:a|para|que|por|cuesta|con)\s|\s*\d|,|$)/);
+  if(!m)return{acts,bad:[msg+' (¿cómo se llama la categoría?)']};
+  const st=m.index+m[0].indexOf(m[1]),name=msg.slice(st,st+m[1].length).trim(),pm=t0.match(/(\d+(?:[.,]\d+)?)\s*(?:soles|s\/)?\s*(?:el kilo|por kilo|\/kg|x kg|el kg|kilo)/);
+  const sh=/ambos|los dos|los 2|leia y manotas/.test(t0)?'both':/manotas|fiorella/.test(t0)&&!/leia/.test(t0)?'fio':'ale';
+  return{acts:[{t:'new',name:name.charAt(0).toUpperCase()+name.slice(1),p:pm?N(pm[1]):0,sh}],bad:[]}}
+ const dm=t0.match(/\b(elimina|borra|quita|saca)\w*\s+(?:la\s+)?(?:categoria|producto)\s+(.+)$/);
+ if(dm){const k=(S.custom||[]).find(c=>!c.off&&nz(c.name).includes(dm[2].trim()));return k?{acts:[{t:'del',id:k.id}],bad:[]}:{acts,bad:[],reply:'Solo puedo quitar las categorías que tú creaste. No encontré "'+dm[2]+'".'}}
+ if(/precio|cuesta|subio|bajo/.test(t0)&&!/compre/.test(t0)){const id=find(t0),n=t0.match(/(\d+(?:[.,]\d+)?)/);if(id&&n)return{acts:[{t:'price',id,p:N(n[1])}],bad:[]}}
+ msg.split(/[,;\n]|\sy\s/).map(x=>x.trim()).filter(Boolean).forEach(seg=>{const t=nz(seg);
+  const m=t.match(/(\d+(?:[.,]\d+)?)\s*(kilogramos?|kilos?|kg|gramos?|gr|g)?(?![a-z])/);
+  if(!m){bad.push(seg);return}
+  const n=N(m[1]),g=m[2]||'',id=find(t),who=/\bale\b/.test(t)?'Ale':/fio/.test(t)?'Fiorella':null;
+  if(who&&(/pag|dio|dieron|dej|transfi|yape|plin|deposit|devolv|devuelv/.test(t)||!id)){acts.push({t:'pay',who,amt:n});return}
+  if(!id){if(/\bpollo\b/.test(t)){bad.push(seg+' (¿pollo del mercado o de Wong?)');return}
+   const name=t.replace(m[0],' ').replace(/\b(compre|compra|compro|gaste|gasto|me|di|puse|de|del|la|el|los|las|por|en|soles|sol|s|un|una|kilo|kilos)\b/g,' ').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+   if(/[a-z]{3}/.test(name))acts.push({t:'new',name,cost:n});else bad.push(seg);return}
+  acts.push(/^k/.test(g)?{t:'buy',id,kg:n}:/^g/.test(g)?{t:'buy',id,kg:n/1000}:{t:'buy',id,cost:n})});
+ return{acts,bad}}
+let prev=null,hist=[];
+async function ai(v,key){
+ const sys='Eres Burpy, asistente amable y breve de Jimena para las cuentas de comida de sus perros Leia y Manotas (Ale y Fiorella le devuelven dinero). Entiende mensajes libres en español y responde SOLO un JSON {"reply":"texto corto y cálido","actions":[...]}. Acciones: {"t":"buy","id":"..","kg":n} o {"t":"buy","id":"..","cost":n}; {"t":"pay","who":"Ale|Fiorella","amt":n}; {"t":"new","name":"..","p":n (S/ por kg, opcional),"sh":"ale (lo paga Ale, por Leia u otros)|fio (Fiorella, por Manotas)|both (mitad y mitad)","cost":n,"kg":n (opcionales, si ya compró)} para crear una categoría nueva cuando la piden o el gasto no existe; {"t":"del","id":".."} para quitar una categoría creada; {"t":"price","id":"..","p":n}. "Pollo" sin aclarar: pregunta si es mercado o Wong y no anotes. No inventes montos. Productos (id:nombre:S/ por kg): '+IT.map(i=>i[0]+':'+i[1]+':'+price(i[0])).join('; ')+'. Categorías creadas (id:nombre:precio/kg o monto:quién paga): '+(S.custom||[]).filter(c=>!c.off).map(c=>c.id+':'+c.name+':'+(S.prices[c.id]||'monto')+':'+(c.sh||'ale')).join('; ')+'. Otros gastos de Ale: '+OT.map(o=>o[0]+':'+o[1]).join('; ')+'. Estado actual: '+state();
+ const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-haiku-5-5',max_tokens:600,system:sys,messages:hist.slice(-6).concat([{role:'user',content:v}])})});
+ const d=await r.json(),tx=d.content[0].text,j=JSON.parse(tx.replace(/```json|```/g,'').trim());
+ hist.push({role:'user',content:v},{role:'assistant',content:tx});return{acts:j.actions||[],reply:j.reply}}
+function say(x,me){const d=document.createElement('div');d.className='m '+(me?'me':'bu');d.textContent=x;const c=$('ch');c.appendChild(d);while(c.children.length>12)c.removeChild(c.firstChild);c.scrollTop=c.scrollHeight}
+function ui(){let k=null;try{k=localStorage.getItem('burpyKey')}catch(e){}$('kk').textContent=k?'🧠 IA activada · quitar':'🔑 Activar IA completa (opcional)'}
+async function send(){const v=$('qt').value.trim();if(!v)return;$('qt').value='';say(v,1);let r=null,key=null;
+ try{key=localStorage.getItem('burpyKey')}catch(e){}
+ if(key){try{r=await ai(v,key)}catch(e){say('(La IA no respondió, uso el modo básico.)')}}
+ if(!r)r=local(v);
+ if(r.undo){if(prev){S=JSON.parse(prev);prev=null;build();pays();save();say('Listo, deshice lo último.')}else say('No tengo nada que deshacer.');return}
+ let d=[];if(r.acts.length){prev=JSON.stringify(S);d=r.acts.map(act);build();pays();save()}
+ const bad=r.bad&&r.bad.length?'⚠ No entendí: '+r.bad.join(' | ')+'. Prueba así: "bofe 1kg" o "bofe 15 soles".':'';
+ say([r.reply,d.length?'✓ '+d.join(' · '):'',bad].filter(Boolean).join('\n')||'Cuéntame qué compraste o qué te pagaron 🐾')}
+$('qb').onclick=send;$('qt').onkeydown=e=>{if(e.key=='Enter')send()};
+$('kk').onclick=()=>{try{if(localStorage.getItem('burpyKey'))localStorage.removeItem('burpyKey');else{const k=prompt('Pega tu clave de API de Anthropic (se guarda solo en este celular):');if(k)localStorage.setItem('burpyKey',k.trim())}}catch(e){}ui()};
+ui();say('¡Guau! Soy Burpy 🐶 Cuéntame qué compraste o qué te pagaron, como por WhatsApp. Ej: "pollo wong 0.85kg, bofe 15 soles, Ale me pagó 50". También puedo crear categorías: "agrega la categoría hígado de pavo a 12 soles el kilo para los dos".');
+/*END*/
+$('bk').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('bk').textContent='¡Copiado!'}catch(e){prompt('Copia tu respaldo:',JSON.stringify(S))}};
+$('rs').onclick=()=>{const t=prompt('Pega tu respaldo:');if(!t)return;try{S=Object.assign({prices:{},weeks:{},pays:[]},JSON.parse(t));save();build();pays()}catch(e){alert('Ese respaldo no es válido')}};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
